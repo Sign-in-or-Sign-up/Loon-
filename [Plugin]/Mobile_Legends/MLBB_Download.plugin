@@ -95,6 +95,9 @@ hostname = akmcdn.ml.youngjoygame.com,akmstatic.ml.youngjoygame.com,akmstatic.ml
 
 [Rewrite]
 
+request if ${url} ~= /^http:\/\/(akm|pldt|ws)cdn\.ml\.youngjoygame\.com\/ios_res_version5\/\d{4}\.\d{1}_high\/Video\/ios\/.*?\.mp4$/ then reject_video(200)
+
+
 #只放行美术资源
 #^https:\/\/akmstatic\.ml\.youngjoygame\.com\/(?!act\/).*?\/[0-9a-zA-Z_-]{7,46}(_ios)?\.(jpg|png|unity3d)$ - reject-img
 
@@ -129,8 +132,8 @@ hostname = akmcdn.ml.youngjoygame.com,akmstatic.ml.youngjoygame.com,akmstatic.ml
 #^http:\/\/(akm|pldt|ws)cdn\.ml\.youngjoygame\.com\/ios_res_version5\/.*?\/(\d{3})\.1\/ModeSize\.bytes$ - reject
 
 #新域名
-^https:\/\/akmstatic\.ml\.mproject\.skystone\.games\/mlbbpromo\/.*?\/49-250915First-op-en\.(jpg|png|unity3d)$ - reject-img
 ^https:\/\/akmstatic\.ml\.mproject\.skystone\.games\/.*?\.(jpg|png|unity3d)$ - reject-img
+^https:\/\/akmstatic\.ml\.mproject\.skystone\.games\/mlbbpromo\/.*?\/49-250915First-op-en\.(jpg|png|unity3d)$ - reject-img
 
 
 #疑似人机拦截
